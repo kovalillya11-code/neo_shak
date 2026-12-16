@@ -2,9 +2,9 @@ const CELL = 20;
 const COUNT = 20;
 const BASE_INTERVAL = 180;
 const MIN_INTERVAL = 50;
-const STEP_EVERY = 5;     // кожні 5 очок...
-const STEP_MS = 10;       // ...інтервал зменшується на 10 мс
-const LEVEL_EVERY = 10;   // кожні 10 очок новий рівень
+const STEP_EVERY = 5;
+const STEP_MS = 10;
+const LEVEL_EVERY = 10;
 const GOLD_LIFETIME = 5000;
 const COUNTDOWN_STEPS = 25;
 const RESULTS_KEY = 'snakeResults';
@@ -78,7 +78,7 @@ function safeGet(key) {
   try { return localStorage.getItem(key); } catch (e) { return null; }
 }
 
-// ---------- звук: WAV генерується в JS, окремі файли не потрібні ----------
+// ---------- звук ----------
 function makeTone(freq, ms) {
   const rate = 22050;
   const n = Math.floor(rate * ms / 1000);
@@ -466,7 +466,7 @@ function botTurn() {
   }
 }
 
-// ---------- частинки (цикл requestAnimationFrame) ----------
+// ---------- частинки ----------
 function spawnParticles(cx, cy, color) {
   const colors = [color, '#ffffff', color];
   for (let i = 0; i < 14; i++) {
@@ -545,7 +545,7 @@ function drawFoods(now) {
   foods.forEach((f) => {
     if (f.type === 'gold') {
       const left = GOLD_LIFETIME - (now - f.born);
-      if (left < 1500 && Math.floor(now / 150) % 2) return; // миготить перед зникненням
+      if (left < 1500 && Math.floor(now / 150) % 2) return;
       drawBlock(f.x, f.y, CELL - 2, theme.gold, theme.gold, 16);
     } else if (f.type === 'poison') {
       drawBlock(f.x, f.y, CELL - 6, theme.poison, theme.poison, 10);
@@ -728,7 +728,7 @@ function showAchievements() {
   });
 }
 
-// ---------- результати (окремо для кожного режиму) ----------
+// ---------- результати окремо для кожного режиму ----------
 function loadResults() {
   try {
     return JSON.parse(localStorage.getItem(RESULTS_KEY)) || [];
