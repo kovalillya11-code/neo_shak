@@ -246,3 +246,45 @@ li.record .pts {
   accent-color: #0c6eaa;
   cursor: pointer;
 }
+.options {
+  margin: 10px 0;
+}
+
+.options label {
+  margin: 4px 8px;
+}
+
+select {
+  font: inherit;
+  padding: 6px 10px;
+  margin-left: 6px;
+  border-radius: 8px;
+  background: var(--panel);
+  color: #fff;
+  border: 1px solid var(--blue);
+}
+
+button.small {
+  min-width: 0;
+  min-height: 36px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.pad {
+  display: none;
+  margin: 8px auto;
+}
+
+.pad button {
+  min-width: 60px;
+  min-height: 52px;
+  margin: 4px;
+  touch-action: manipulation;
+}
+
+@media (hover: none), (max-width: 900px) {
+  .pad {
+    display: block;
+  }
+}

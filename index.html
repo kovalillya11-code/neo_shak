@@ -10,12 +10,32 @@
 <body>
   <h1>Snake</h1>
 
-  <p>Рахунок: <b id="score">0</b> · Рекорд: <b id="best">0</b></p>
-  <p class="hint">W A S D Пробіл пауза</p>
+  <p>Рахунок: <b id="score">0</b> · Рівень: <b id="level">1</b> · Рекорд: <b id="best">0</b></p>
+  <p class="hint">W A S D або стрілки (2 гравці: стрілки — гравець 2) · Пробіл — пауза · На телефоні: свайпи, тап — пауза, або кнопки</p>
+
+  <div class="options">
+    <label class="speed-toggle"><input type="checkbox" id="speedup" class="speed-toggle_checkbox" checked> Прискорення з їжею</label>
+    <label class="speed-toggle"><input type="checkbox" id="wrap" class="speed-toggle_checkbox"> Без стін</label>
+    <label class="speed-toggle"><input type="checkbox" id="maze" class="speed-toggle_checkbox"> Лабіринт</label>
+    <label class="speed-toggle"><input type="checkbox" id="twop" class="speed-toggle_checkbox"> 2 гравці</label>
+    <label class="speed-toggle"><input type="checkbox" id="bot" class="speed-toggle_checkbox"> Бот-демо</label>
+    <label class="speed-toggle">Тема
+      <select id="theme">
+        <option value="neon">Неон</option>
+        <option value="retro">Ретро-зелений</option>
+        <option value="pastel">Пастель</option>
+      </select>
+    </label>
+    <button id="sound" class="small">Звук: увімк.</button>
+  </div>
 
   <div class="layout">
     <div class="game-area">
       <canvas id="game" width="400" height="400"></canvas>
+      <div class="pad">
+        <div><button data-x="0" data-y="-1">▲</button></div>
+        <div><button data-x="-1" data-y="0">◀</button><button data-x="0" data-y="1">▼</button><button data-x="1" data-y="0">▶</button></div>
+      </div>
       <div>
         <button id="restart">Грати знову</button>
         <button id="clear">Очистити результати</button>
@@ -26,6 +46,9 @@
       <h3>Останні результати</h3>
       <p id="stats" class="hint"></p>
       <ol id="results"></ol>
+
+      <h3>Досягнення</h3>
+      <ul id="achievements"></ul>
     </aside>
   </div>
 
