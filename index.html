@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <h1>Snake</h1>
+
+  <p>Рахунок: <b id="score">0</b> · Рекорд: <b id="best">0</b></p>
+  <p class="hint">W A S D Пробіл пауза</p>
+
+  <div class="layout">
+    <div class="game-area">
+      <canvas id="game" width="400" height="400"></canvas>
+      <div>
+        <button id="restart">Грати знову</button>
+        <button id="clear">Очистити результати</button>
+      </div>
+    </div>
+
+    <aside class="side">
+      <h3>Останні результати</h3>
+      <p id="stats" class="hint"></p>
+      <ol id="results"></ol>
+    </aside>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+
+</html>
